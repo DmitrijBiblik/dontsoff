@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dmitry Dontsov | Digital Ambassador 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --bg: #f8fafc;
+            --border: rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Manrope', sans-serif; 
+            background: var(--bg); 
+            color: var(--dark);
+            scroll-behavior: smooth;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        header {
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(248, 250, 252, 0.8); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .lang-btn {
+            background: var(--dark); color: white; border: none;
+            padding: 12px 24px; border-radius: 50px; cursor: pointer; font-weight: 700;
+            transition: 0.3s;
+        }
+        .lang-btn:hover { transform: scale(1.05); background: var(--primary); }
+
+        /* HERO */
+        .hero { 
+            height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center; 
+            background: radial-gradient(circle at top right, rgba(37,99,235,0.05), transparent);
+        }
+        .hero h1 { font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -3px; margin-bottom: 25px; }
+        .hero p { font-size: 1.4rem; color: #64748b; max-width: 800px; margin-bottom: 40px; padding: 0 20px; }
+
+        .btn-center {
+            background: var(--primary); color: white; text-decoration: none;
+            padding: 20px 45px; border-radius: 18px; font-weight: 700; font-size: 1.1rem;
+            box-shadow: 0 15px 30px rgba(37,99,235,0.3);
+            transition: 0.4s; animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .section { padding: 120px 5%; max-width: 1400px; margin: 0 auto; }
+        .section-label { text-transform: uppercase; letter-spacing: 2px; color: var(--primary); font-weight: 800; margin-bottom: 15px; display: block; }
+
+        /* СЛАЙДЕР С ФИКСОМ 16:9 И КНОПКАМИ */
+        .slider-container {
+            position: relative; width: 100%; aspect-ratio: 16 / 9; 
+            background: #000; overflow: hidden; border-bottom: 1px solid var(--border);
+        }
+        .slider-track { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slider-track img { min-width: 100%; height: 100%; object-fit: contain; }
+
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.15); color: white; border: none;
+            width: 60px; height: 60px; border-radius: 50%; cursor: pointer;
+            font-size: 24px; z-index: 10; backdrop-filter: blur(10px); transition: 0.3s;
+        }
+        .nav-btn:hover { background: var(--primary); }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        .dots-container {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 10px; z-index: 10;
+        }
+        .dot { width: 12px; height: 12px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; }
+        .dot.active { background: white; width: 30px; border-radius: 6px; }
+
+        /* PROJECTS */
+        .project-card {
+            background: white; border-radius: 45px; overflow: hidden;
+            margin-bottom: 100px; border: 1px solid var(--border);
+            display: flex; flex-direction: column; transition: 0.3s;
+        }
+        .project-card:hover { border-color: var(--primary); }
+        .project-info { padding: 60px; }
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; margin-bottom: 30px; }
+        .detail-box h4 { font-size: 0.9rem; color: var(--primary); text-transform: uppercase; margin-bottom: 10px; }
+        .detail-box p { font-size: 1.1rem; color: #475569; }
+
+        .dl-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #f1f5f9; color: var(--dark); padding: 18px 35px;
+            border-radius: 15px; text-decoration: none; font-weight: 700;
+            transition: 0.3s; border: 1px solid var(--border); width: fit-content;
+        }
+        .dl-btn:hover { background: var(--dark); color: white; }
+
+        /* AWARDS */
+        .award-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .award-item img {
+    width: 100%;
+    height: auto; /* Высота подстроится сама под файл */
+    max-height: 600px; /* Ограничение, чтобы вертикальный диплом не занял весь экран */
+    object-fit: scale-down;
+    border-radius: 25px;
+    margin-bottom: 25px;
+}
+
+        footer { background: var(--dark); color: white; padding: 100px 5%; text-align: center; }
+        .socials a { color: white; text-decoration: none; font-size: 2.5rem; margin: 0 25px; font-weight: 800; }
+
+        @media (max-width: 900px) {
+            .project-grid, .award-row { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="font-weight: 800; font-size: 1.4rem;">DMITRIY.DONTSOV</div>
+    <button class="lang-btn" onclick="toggleLang()">RU / EN</button>
+</header>
+
+<section class="hero">
+    <span class="section-label">Knowledge Ambassador</span>
+    <h1 id="h-title">Инженерия. Бизнес. <br> Будущее мира.</h1>
+    <p id="h-desc">Я трансформирую технические идеи в жизнеспособные бизнес-модели, используя IoT, ИИ и принципы устойчивого развития.</p>
+    <a href="#projects" class="btn-center" id="btn-projects">Перейти к проектам</a>
+</section>
+
+<section class="section reveal" id="projects">
+    <span class="section-label" id="label-work">Портфолио</span>
+    <h2 style="font-size: 3.5rem; margin-bottom: 60px;" id="p-main-title">Ключевые проекты</h2>
+
+    <div class="project-card">
+        <div class="slider-container" id="slider1">
+            <button class="nav-btn prev" onclick="moveSlider(1, -1)">&#10094;</button>
+            <button class="nav-btn next" onclick="moveSlider(1, 1)">&#10095;</button>
+            <div class="slider-track">
+                <img src="mashuk_1.jpg" alt="Slide 1">
+                <img src="mashuk_2.jpg" alt="Slide 2">
+                <img src="mashuk_3.jpg" alt="Slide 3">
+            </div>
+            <div class="dots-container">
+                <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+        </div>
+        <div class="project-info">
+            <h3 style="font-size: 2.5rem;">Mashuk-Green (GRIND)</h3>
+            <div class="project-grid">
+                <div class="detail-box">
+                    <h4 id="p1-h1">Технологический стек</h4>
+                    <p id="p1-t1">Автоматизированная аквапоническая ферма. Использование микроконтроллеров для экосистемы с нулевыми отходами.</p>
+                </div>
+                <div class="detail-box">
+                    <h4 id="p1-h2">Личный вклад</h4>
+                    <p id="p1-t2">Проектирование IoT-узлов, написание прошивки на C++ и создание веб-интерфейса контроля.</p>
+                </div>
+            </div>
+            <a href="mashuk_project.pdf" class="dl-btn" download><span class="dl-text">Скачать презентацию</span></a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="slider-container" id="slider2">
+            <button class="nav-btn prev" onclick="moveSlider(2, -1)">&#10094;</button>
+            <button class="nav-btn next" onclick="moveSlider(2, 1)">&#10095;</button>
+            <div class="slider-track">
+                <img src="infero_1.jpg" alt="Slide 1">
+                <img src="infero_2.jpg" alt="Slide 2">
+                <img src="infero_3.jpg" alt="Slide 3">
+            </div>
+            <div class="dots-container">
+                <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+        </div>
+        <div class="project-info">
+            <h3 style="font-size: 2.5rem;">INFERO: Smart System</h3>
+            <div class="project-grid">
+                <div class="detail-box">
+                    <h4 id="p2-h1">Инновация</h4>
+                    <p id="p2-t1">Интеграция нейросетевых алгоритмов в спортивную экипировку для анализа динамики движений.</p>
+                </div>
+                <div class="detail-box">
+                    <h4 id="p2-h2">Моя роль</h4>
+                    <p id="p2-t2">Разработка архитектуры сбора данных и создание финансовой модели масштабирования.</p>
+                </div>
+            </div>
+            <a href="infero_project.pdf" class="dl-btn" download><span class="dl-text">Скачать презентацию</span></a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="slider-container" id="slider3">
+            <button class="nav-btn prev" onclick="moveSlider(3, -1)">&#10094;</button>
+            <button class="nav-btn next" onclick="moveSlider(3, 1)">&#10095;</button>
+            <div class="slider-track">
+                <img src="timber_1.jpg" alt="Slide 1">
+                <img src="timber_2.jpg" alt="Slide 2">
+                <img src="timber_3.jpg" alt="Slide 3">
+            </div>
+            <div class="dots-container">
+                <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+        </div>
+        <div class="project-info">
+            <h3 style="font-size: 2.5rem;">TIMBERTONE</h3>
+            <div class="project-grid">
+                <div class="detail-box">
+                    <h4 id="p3-h1">Кейс</h4>
+                    <p id="p3-t1">Экологичные индустриальные решения. Внедрение принципов устойчивого развития.</p>
+                </div>
+                <div class="detail-box">
+                    <h4 id="p3-h2">Достижение</h4>
+                    <p id="p3-t2">Координация команды и завершение сложной отчетности за 48 часов до дедлайна.</p>
+                </div>
+            </div>
+            <a href="timber_project.pdf" class="dl-btn" download><span class="dl-text">Скачать презентацию</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal" style="background: white; border-radius: 80px;">
+    <span class="section-label" id="label-awards">Achievements</span>
+    <h2 style="font-size: 3.5rem; margin-bottom: 60px; text-align: center;" id="a-main-title">Признание и награды</h2>
+    <div class="award-row">
+        <div class="award-item">
+            <img src="award1.jpg" alt="Diplom 1">
+            <h3 id="a1-t">Всероссийский конкурс «Большая перемена»</h3>
+            <p id="a1-d" style="color: #64748b; margin-top: 10px;">Лауреат II степени в направлении предпринимательской деятельности.</p>
+        </div>
+        <div class="award-item">
+            <img src="award2.jpg" alt="Diplom 2">
+            <h3 id="a2-t">ВсОШ Предпринимательство</h3>
+            <p id="a2-d" style="color: #64748b; margin-top: 10px;">Победитель регионального этапа и финалист России</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h1 style="font-size: 3.5rem; margin-bottom: 50px;" id="f-title">Начнем сотрудничество?</h1>
+    <div class="socials">
+        <a href="https://t.me/ddotsov">TG</a> 
+        <a href="https://vk.com/ddontv">VK</a>
+    </div>
+</footer>
+
+<script>
+    // Слайдер (новое)
+    const currentSlides = { 1: 0, 2: 0, 3: 0 };
+    function moveSlider(id, direction) {
+        const slider = document.getElementById(`slider${id}`);
+        const track = slider.querySelector('.slider-track');
+        const dots = slider.querySelectorAll('.dot');
+        const totalSlides = 3;
+
+        currentSlides[id] = (currentSlides[id] + direction + totalSlides) % totalSlides;
+        
+        track.style.transform = `translateX(-${currentSlides[id] * 100}%)`;
+        
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === currentSlides[id]);
+        });
+    }
+
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            if (reveals[i].getBoundingClientRect().top < window.innerHeight - 150) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+
+    let currentLang = 'ru';
+    const translations = {
+        ru: {
+            hTitle: "Инженерия. Бизнес. <br> Будущее мира.",
+            hDesc: "Я трансформирую технические идеи в жизнеспособные бизнес-модели, используя IoT, ИИ и принципы устойчивого развития.",
+            btn: "Перейти к проектам",
+            work: "Портфолио",
+            pMain: "Ключевые проекты",
+            p1h1: "Технологический стек", p1t1: "Автоматизированная аквапоническая ферма. Использование микроконтроллеров для экосистемы с нулевыми отходами.",
+            p1h2: "Личный вклад", p1t2: "Проектирование IoT-узлов, прошивка на C++ и создание веб-интерфейса контроля.",
+            p2h1: "Инновация", p2t1: "Интеграция нейросетевых алгоритмов в экипировку для анализа динамики движений.",
+            p2h2: "Моя роль", p2t2: "Разработка архитектуры сбора данных и финансовой модели масштабирования.",
+            p3h1: "Кейс", p3t1: "Экологичные индустриальные решения. Внедрение принципов устойчивого развития.",
+            p3h2: "Достижение", p3t2: "Координация команды и завершение сложной отчетности за 48 часов до дедлайна.",
+            awards: "Достижения", aMain: "Признание и награды",
+            fTitle: "Начнем сотрудничество?", dl: "Скачать презентацию"
+        },
+        en: {
+            hTitle: "Engineering. Business. <br> Global Future.",
+            hDesc: "I transform technical ideas into viable business models using IoT, AI, and sustainability principles.",
+            btn: "Explore Projects",
+            work: "Portfolio",
+            pMain: "Key Projects",
+            p1h1: "Tech Stack", p1t1: "Automated aquaponic farm. Leveraging microcontrollers for a zero-waste ecosystem.",
+            p1h2: "Personal Contribution", p1t2: "Designing IoT nodes, C++ firmware development, and web-control interface creation.",
+            p2h1: "Innovation", p2t1: "Integrating neural network algorithms into gear for athlete motion dynamics analysis.",
+            p2h2: "My Role", p2t2: "Developing data acquisition architecture and a financial model for scaling.",
+            p3h1: "Case Study", p3t1: "Eco-friendly industrial solutions. Implementation of sustainable development principles.",
+            p3h2: "Achievement", p3t2: "Team coordination and completing complex reporting 48 hours before the deadline.",
+            awards: "Achievements", aMain: "Recognition & Awards",
+            fTitle: "Let's Collaborate?", dl: "Download PDF"
+        }
+    };
+
+    function toggleLang() {
+        currentLang = currentLang === 'ru' ? 'en' : 'ru';
+        const t = translations[currentLang];
+        document.getElementById('h-title').innerHTML = t.hTitle;
+        document.getElementById('h-desc').innerText = t.hDesc;
+        document.getElementById('btn-projects').innerText = t.btn;
+        document.getElementById('label-work').innerText = t.work;
+        document.getElementById('p-main-title').innerText = t.pMain;
+        document.getElementById('p1-h1').innerText = t.p1h1; document.getElementById('p1-t1').innerText = t.p1t1;
+        document.getElementById('p1-h2').innerText = t.p1h2; document.getElementById('p1-t2').innerText = t.p1t2;
+        document.getElementById('p2-h1').innerText = t.p2h1; document.getElementById('p2-t1').innerText = t.p2t1;
+        document.getElementById('p2-h2').innerText = t.p2h2; document.getElementById('p2-t2').innerText = t.p2t2;
+        document.getElementById('p3-h1').innerText = t.p3h1; document.getElementById('p3-t1').innerText = t.p3t1;
+        document.getElementById('p3-h2').innerText = t.p3h2; document.getElementById('p3-t2').innerText = t.p3t2;
+        document.getElementById('label-awards').innerText = t.awards;
+        document.getElementById('a-main-title').innerText = t.aMain;
+        document.getElementById('f-title').innerText = t.fTitle;
+        document.querySelectorAll('.dl-text').forEach(el => el.innerText = t.dl);
+    }
+</script>
+
+</body>
+</html>
